@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Summary</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f5f6fa; margin:0; padding:0;}
+
+        header{
+            background:#007bff; color:white; padding:15px 30px;
+            display:flex; justify-content:space-between; align-items:center;
+        }
+
+        header h2{ margin:0; }
+        header a{ color:white; text-decoration:none; background:#0056b3; padding:8px 15px; border-radius:5px; }
+        header a:hover{ background:#003f7f; }
+
+        .container{
+            max-width:800px; margin:40px auto; background:white; padding:25px;
+            border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h3{ color:#333; margin-bottom:10px; }
+
+        .box{
+            background:#fafafa; border:1px solid #ddd; border-radius:8px;
+            padding:15px; margin-bottom:20px; white-space:pre-wrap;
+        }
+
+        button{
+            background:#007bff; color:white; border:none; padding:10px 20px;
+            border-radius:6px; cursor:pointer; transition:0.3s;
+        }
+        button:hover{ background:#0056b3; }
+
+        .links a{ margin-right:15px; color:#007bff; text-decoration:none; }
+        .links a:hover{ text-decoration:underline; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Call Summary Generator</h2>
+    <a href="/dashboard">Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h3>Summary topic</h3>
+    <div class="box">{{ transcript }}</div>
+
+    <h3>Generated Summary</h3>
+    <div class="box">{{ summary }}</div>
+    <h3>Detected Topic: {{ topic }}</h3>
+
+
+    <form action="/save_summary" method="POST">
+        <input type="hidden" name="transcript" value="{{ transcript }}">
+        <input type="hidden" name="summary" value="{{ summary }}">
+        <button type="submit">Save Summary</button>
+    </form>
+
+    <div class="links">
+        <a href="/upload">Upload Again</a>
+        <a href="/latest">View Latest Summaries</a>
+    </div>
+</div>
+</body>
+</html>

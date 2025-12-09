@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Summary Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color:  #F5F5F5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 { margin: 0; }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background-color: #0056b3;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        header a:hover { background-color: #003f7f; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h3 { color: #333; }
+
+        .summary-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #fafafa;
+        }
+
+        .summary-card small { color: gray; }
+
+        .upload-link {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .upload-link:hover { background-color: #0056b3; }
+    </style>
+</head>
+
+<body>
+
+   <header>
+        <h2>Welcome, {{ username }}</h2>
+        <a href="/logout">Logout</a>
+    </header>
+
+    <div class="container">
+        <h3>Your Latest 5 Summaries</h3>
+
+        {% if summaries %}
+            {% for s in summaries %}
+                <div class="summary-card">
+                    <small><strong>Date:</strong> {{ s.date }}</small><br>
+                    <p><strong>Topic:</strong> {{ s.topic }}</p>
+                    <p><strong>Summary:</strong> {{ s.summary }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You have no saved summaries yet.</p>
+        {% endif %}
+
+        <a href="/upload" class="upload-link">Upload New Audio</a>
+    </div>
+
+</body>
+</html>

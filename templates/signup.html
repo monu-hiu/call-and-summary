@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>call summary</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color:blue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Signup/Login Box */
+.Container {
+    background-color: #fff;
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 350px;
+}
+
+
+h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #444;
+}
+
+
+input[type="text"], input[type="password"], input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    transition: border 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Buttons */
+input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+input[type="submit"]:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+
+#signup, #login, #forgot {
+    margin-top: 10px;
+    color: #007bff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#signup:hover, #login:hover, #forgot:hover {
+    text-decoration: underline;
+}
+/*login */
+/* style.css */
+
+/* Reset some default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+    </style>
+</head>
+<body>
+    <div class="Container">
+        <h2>Signup</h2>
+        <form method="POST" action="/signup">
+            <label for="Username">Username: </label>
+            <input type="text" id="Username" name="username" placeholder="username"><br><br>
+            <label for ="Email">Email: </label>
+            <input type="text" id="Email" name="email" placeholder="email"><br><br>
+            <label for="Password">Password: </label>
+            <input type="password" id="password" name="password" placeholder="password"><br><br>
+            <input type="submit" value="Signup">
+<p id="login">Already have an account? <a href="/login">Login</a></p>
+
+
+        </form>
+    </div>
+</body>
+</html>

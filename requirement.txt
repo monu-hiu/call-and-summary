@@ -1,0 +1,8 @@
+flask
+mysql-connector-python
+flask-bcrypt
+SpeechRecognition
+transformers
+torch
+pydub
+werkzeug

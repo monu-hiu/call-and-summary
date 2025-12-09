@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Latest Summaries</title>
+    <style>
+        body { 
+            font-family:Arial; 
+            background:#f5f6fa;
+             margin:0; 
+             padding:0;
+        }
+        .container{ 
+            max-width:700px;
+            margin:40px auto;
+            background:white;
+            padding:20px;
+            border-radius:8px;
+        }
+        h2{
+            text-align:center;
+        }
+        .summary-box{ 
+            background:#fafafa;
+            border:1px solid #ddd;margin:15px 0;
+            padding:15px;
+            border-radius:8px;}
+        small{color:#777;
+        }
+        a{ 
+            text-decoration:none;padding:8px 12px;background:#007bff;
+            color:white;
+            border-radius:6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Latest 5 Saved Summaries</h2><br>
+
+    {% if summaries %}
+        {% for s in summaries %}
+            <div class="summary-box">
+                <strong>Summary:</strong><br>
+                <p>{{ s.summary }}</p>
+                <small>🗓 Saved On: {{ s.date }}</small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No summaries saved yet.</p>
+    {% endif %}
+
+    <br><center>
+        <a href="/dashboard">Back to Dashboard</a>
+    </center>
+</div>
+
+</body>
+</html>
+
